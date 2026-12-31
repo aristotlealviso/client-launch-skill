@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8">
+<link id="gf" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:var(--h);background:var(--bg);color:var(--ink);font-family:var(--text),sans-serif;position:relative;overflow:hidden}
+.top{position:absolute;left:72px;top:var(--topy);right:72px}
+.tag{font:600 26px/1.2 var(--text),sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font:900 var(--hs)/.95 var(--display),sans-serif;letter-spacing:-.04em;margin-top:26px}
+h1 span{color:var(--accent)}
+.desk{position:absolute;left:72px;top:var(--dy);width:var(--dw);border-radius:22px;border:10px solid var(--frame);box-shadow:0 40px 80px -30px rgba(0,0,0,.7);overflow:hidden}
+.phone{position:absolute;right:64px;top:var(--py);width:var(--pw);border-radius:44px;border:12px solid var(--frame);box-shadow:0 40px 80px -24px rgba(0,0,0,.7);overflow:hidden}
+img{display:block;width:100%}
+.by{position:absolute;left:72px;right:72px;bottom:var(--by);display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.by p{font:500 26px/1.35 var(--text),sans-serif;color:var(--soft)}
+.by strong{display:block;color:var(--ink);font:700 32px/1.2 var(--text),sans-serif}
+.by .u{font:700 30px/1 var(--text),sans-serif;color:var(--accent-ink);background:var(--accent);padding:16px 24px;border-radius:999px;white-space:nowrap}
+</style>
+<body>
+<div class="top"><p class="tag" id="tag"></p><h1 id="h1"></h1></div>
+<div class="desk"><img id="desk"></div><div class="phone"><img id="phone"></div>
+<div class="by"><p><strong id="by1"></strong><span id="by2"></span></p><span class="u" id="u"></span></div>
+<script>
+const q=new URLSearchParams(location.search), k=JSON.parse(decodeURIComponent(q.get('k'))), story=q.get('v')==='story';
+const d=k.design||{}, set=(n,v)=>document.body.style.setProperty('--'+n,v);
+const display=d.display_font||'Unbounded', text=d.text_font||'Instrument Sans';
+document.getElementById('gf').href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(display).replace(/%20/g,'+')+':wght@700;900&family='+encodeURIComponent(text).replace(/%20/g,'+')+':wght@500;600;700&display=swap';
+set('display','"'+display+'"'); set('text','"'+text+'"');
+set('bg',d.bg||'#0b0d0c'); set('ink',d.ink||'#ffffff'); set('soft',d.soft||'#b7bdb9'); set('accent',d.accent||'#ffd23c'); set('accent-ink',d.accent_ink||'#0b0d0c'); set('frame',d.frame||'#23272a');
+const v=story?{h:'1920px',topy:'250px',hs:'104px',dy:'640px',dw:'860px',py:'860px',pw:'330px',by:'270px'}:{h:'1080px',topy:'64px',hs:'82px',dy:'330px',dw:'790px',py:'300px',pw:'262px',by:'60px'};
+for(const n in v)set(n,v[n]);
+document.getElementById('tag').textContent=k.tagline||k.client_name;
+const hl=(k.headline||'The new site is *live.*').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*(.+?)\*/g,'<span>$1</span>').replace(/\|/g,'<br>');
+document.getElementById('h1').innerHTML=hl;
+document.getElementById('desk').src=q.get('w')+'/desk.png'; document.getElementById('phone').src=q.get('w')+'/phone.png';
+document.getElementById('by1').textContent=k.credit.line1; document.getElementById('by2').textContent=k.credit.line2; document.getElementById('u').textContent=k.credit.url;
+</script>

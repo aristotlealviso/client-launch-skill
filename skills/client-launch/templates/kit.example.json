@@ -1,0 +1,27 @@
+{
+  "client_name": "Delta Roofing",
+  "tagline": "Roofs done right in Springfield",
+  "headline": "The new site|is *live.*",
+  "domain": "deltaroofing.example",
+  "live": false,
+  "design": { "bg": "#0b0d0c", "ink": "#ffffff", "soft": "#b7bdb9", "accent": "#ffd23c", "accent_ink": "#0b0d0c", "frame": "#23272a", "display_font": "Unbounded", "text_font": "Instrument Sans" },
+  "credit": {
+    "first_name": "Sam",
+    "full": "Sam Carter, Carter Web Studio",
+    "line1": "Site by Sam Carter",
+    "line2": "Carter Web Studio",
+    "url": "carterweb.example",
+    "tags": [
+      { "platform": "Facebook", "name": "Carter Web Studio", "url": "facebook.com/carterweb.example" },
+      { "platform": "Instagram", "name": "@carterweb.example", "url": "instagram.com/carterweb.example" }
+    ]
+  },
+  "who_did_it": "Sam Carter at Carter Web Studio. He builds websites for small business owners. carterweb.example",
+  "captions": {
+    "short": "The new site is live. Services, finished roofs and a quote form, all in one place: {domain}\n\nSite by Sam Carter at Carter Web Studio. carterweb.example",
+    "medium": "For years the only way to reach us was a phone number. Now there is a proper home for it.\n\nOur services, photos of finished roofs and a quote form are all at {domain}.\n\nSam Carter at Carter Web Studio built it: carterweb.example",
+    "own_words": ["What it was like before you had a site.", "The one thing on the new site you like most.", "\"Built by Sam Carter at Carter Web Studio, carterweb.example.\""],
+    "story": "New site is live. Link in bio.\nSite by Sam Carter, Carter Web Studio"
+  },
+  "extra_files": []
+}
